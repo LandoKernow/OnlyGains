@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Only Gains</title>
+  <meta name="theme-color" content="#0f1423">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Only Gains">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/only-gains-logo-192.png">
+  <link rel="apple-touch-icon" href="assets/only-gains-logo-192.png">
+  <link rel="stylesheet" href="styles.css?v=beta-2">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="auth-view" class="auth-view">
+      <div class="auth-card panel">
+        <div class="auth-brand">
+          <img src="assets/only-gains-logo.png" alt="Only Gains logo" class="auth-logo">
+        </div>
+        <p class="eyebrow">Circle of Gains</p>
+        <h1>Only Gains</h1>
+        <p class="tagline">Create your account, save your profile, and keep your reps and runs with you on every device.</p>
+
+        <form id="auth-form" class="stack-form auth-form" novalidate>
+          <label class="field-label" for="auth-email-input">Email</label>
+          <input
+            id="auth-email-input"
+            name="authEmail"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+          >
+
+          <label class="field-label" for="auth-password-input">Password</label>
+          <input
+            id="auth-password-input"
+            name="authPassword"
+            type="password"
+            autocomplete="current-password"
+            placeholder="At least 8 characters"
+          >
+
+          <div class="settings-actions auth-actions">
+            <button id="auth-signup-button" type="button" class="primary-button">Create Account</button>
+            <button id="auth-login-button" type="button" class="secondary-button">Log In</button>
+          </div>
+
+          <p id="auth-message" class="settings-note auth-message" role="status" aria-live="polite">Use your email and password to keep your profile and leaderboard synced across devices.</p>
+        </form>
+      </div>
+    </section>
+
+    <header class="app-topbar">
+      <div class="brand-lockup">
+        <div class="brand" aria-label="Only Gains">
+          <img src="assets/only-gains-logo.png" alt="Only Gains logo" class="brand-logo">
+        </div>
+      </div>
+
+      <div class="app-topbar-actions">
+        <nav class="view-switcher" aria-label="App sections">
+          <button id="dashboard-nav-button" class="view-switch-button is-active" type="button" aria-pressed="true">Dashboard</button>
+          <button id="settings-nav-button" class="view-switch-button" type="button" aria-pressed="false">Settings</button>
+        </nav>
+
+        <button id="header-profile-button" class="header-profile-button" type="button" aria-label="Open settings">
+          <span id="header-profile-avatar" class="header-profile-avatar"></span>
+          <span class="header-profile-copy">
+            <span id="header-profile-name" class="header-profile-name">Your profile</span>
+            <span class="header-profile-link">Edit profile</span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <section id="dashboard-view" class="app-view">
+      <p id="daily-status-line" class="daily-status-line">You haven't logged today.</p>
+
+      <section class="mobile-status-strip" aria-label="Current status">
+        <article class="status-pill-card">
+          <p class="section-kicker">Rank</p>
+          <p id="compact-rank-label" class="status-pill-value">#0 this month</p>
+        </article>
+        <article class="status-pill-card">
+          <p class="section-kicker">Streak</p>
+          <p id="compact-streak-label" class="status-pill-value">0-day streak</p>
+        </article>
+        <article class="status-pill-card">
+          <p class="section-kicker">Badge</p>
+          <p id="compact-badge-label" class="status-pill-value">No active badge</p>
+        </article>
+      </section>
+
+      <article id="latest-effort-card" class="latest-effort-card panel panel-inline">
+        <div id="latest-effort-avatar" class="card-avatar"></div>
+        <div class="latest-effort-copy">
+          <p class="section-kicker">Latest Effort</p>
+          <p id="latest-effort-text" class="latest-effort-text">The beta board is waiting for the next session.</p>
+          <p id="latest-effort-time" class="latest-effort-time">Waiting for the next session.</p>
+        </div>
+      </article>
+
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Circle of Gains</p>
+          <div class="hero-profile">
+            <div id="hero-avatar" class="hero-avatar"></div>
+            <div class="hero-profile-copy">
+              <p id="hero-profile-label" class="hero-profile-label">Your dashboard</p>
+              <p id="hero-profile-name" class="hero-profile-name">Your profile</p>
+              <div class="hero-profile-badges">
+                <span id="hero-active-badge" class="mini-badge">No active title yet</span>
+                <span id="hero-profile-streak" class="mini-badge mini-badge-soft">0-day streak</span>
+              </div>
+            </div>
+          </div>
+          <h1>Only Gains</h1>
+          <p class="tagline">Track the reps, log the distance, and keep your friends honest every month.</p>
+        </div>
+
+        <div class="hero-note">
+          <p class="hero-note-label">This Month's Goals</p>
+          <p id="hero-goal-value" class="hero-note-value">300 reps · 25 km</p>
+          <p id="hero-status-text" class="hero-note-subtext">Log a session to see how close you are to the next athlete.</p>
+          <div class="hero-presence">
+            <div class="hero-presence-row">
+              <span class="hero-presence-chip">
+                <span id="hero-rank-label">#0 this month</span>
+              </span>
+              <span class="hero-presence-chip hero-presence-chip-soft">
+                <span id="hero-streak-label">0-day streak</span>
+              </span>
+              <span class="hero-presence-chip hero-presence-chip-soft">
+                <span id="hero-weekly-title-label">Most Active This Week</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+        <section class="panel-grid panel-grid-single">
+          <section class="panel action-panel" aria-labelledby="activity-heading">
+            <div class="panel-heading">
+              <h2 id="activity-heading">Log Activity</h2>
+              <p>Your quickest way to keep momentum alive today.</p>
+            </div>
+
+            <div class="quick-action-row" aria-label="Quick add actions">
+              <button id="quick-pressups-button" class="quick-action-button" type="button">Add Reps</button>
+              <button id="quick-km-button" class="quick-action-button quick-action-button-cool" type="button">Add KM</button>
+            </div>
+
+            <div class="quick-log-grid" aria-label="Instant logging">
+              <div class="quick-log-group">
+                <p class="section-kicker">Instant Reps</p>
+                <div class="quick-chip-row">
+                  <button class="quick-chip-button" type="button" data-quick-activity="pressups" data-quick-value="10">+10</button>
+                  <button class="quick-chip-button" type="button" data-quick-activity="pressups" data-quick-value="20">+20</button>
+                  <button class="quick-chip-button" type="button" data-quick-activity="pressups" data-quick-value="50">+50</button>
+                </div>
+              </div>
+            </div>
+
+            <article id="inactivity-nudge" class="inactivity-nudge is-hidden" aria-live="polite"></article>
+
+          <p id="message-box" class="message-box message-box-toast" role="status" aria-live="polite"></p>
+          </section>
+        </section>
+
+      <section class="content-grid">
+        <section class="panel leaderboard-panel" aria-labelledby="leaderboard-heading">
+          <div class="leaderboard-topbar">
+            <div class="panel-heading panel-heading-compact">
+              <h2 id="leaderboard-heading">Leaderboard</h2>
+              <p id="leaderboard-description">Ranked by monthly press ups.</p>
+              <p id="leaderboard-compare-text" class="leaderboard-compare-text">One more entry can change the order.</p>
+              <p id="sync-status-text" class="sync-status-text">Local mode only</p>
+            </div>
+
+            <div class="leaderboard-controls">
+              <div class="toggle-group" role="group" aria-label="Leaderboard activity type">
+                <button id="pressups-toggle" class="toggle-button" type="button" aria-pressed="true">Press Ups</button>
+                <button id="km-toggle" class="toggle-button" type="button" aria-pressed="false">KM Ran</button>
+              </div>
+
+              <div class="toggle-group" role="group" aria-label="Leaderboard period">
+                <button id="month-toggle" class="toggle-button" type="button" aria-pressed="true">Monthly</button>
+                <button id="year-toggle" class="toggle-button" type="button" aria-pressed="false">Yearly</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="leaderboard-header" aria-hidden="true">
+            <span>Athlete</span>
+            <span>Current Score</span>
+            <span>Also Showing</span>
+          </div>
+
+          <div id="leaderboard-list" class="leaderboard-list"></div>
+          <button id="leaderboard-expand-button" class="secondary-button section-toggle-button" type="button" aria-expanded="false">View full leaderboard</button>
+        </section>
+
+        <div class="side-stack">
+          <section class="panel momentum-panel" aria-labelledby="momentum-heading">
+            <div class="panel-heading">
+              <h2 id="momentum-heading">Momentum</h2>
+              <p>Your streak and unlocked badges at a glance.</p>
+            </div>
+
+            <div class="quick-status-card quick-status-card-embedded">
+              <div class="card-avatar-row quick-status-row">
+                <div id="streak-avatar" class="card-avatar"></div>
+                <div>
+                  <p class="section-kicker">Momentum</p>
+                  <h3 class="quick-status-title">Keep the streak moving</h3>
+                </div>
+              </div>
+              <div class="insight-stats">
+                <div>
+                  <p class="insight-label">Current</p>
+                  <p id="current-streak" class="insight-value">0</p>
+                </div>
+                <div>
+                  <p class="insight-label">Best</p>
+                  <p id="best-streak" class="insight-value">0</p>
+                </div>
+                </div>
+                <p id="streak-helper-text" class="goal-helper-text">Log press ups or KM today to keep your streak alive.</p>
+                <p id="streak-milestone-text" class="goal-helper-text">Streak: 0 / 1 day - next milestone</p>
+                <div class="progress-track momentum-progress-track" aria-hidden="true">
+                  <div id="streak-progress-fill" class="progress-fill"></div>
+                </div>
+                <div id="achievements-list" class="achievements-list achievements-strip"></div>
+              </div>
+            </section>
+
+          <section class="panel stats-panel weekly-panel" aria-labelledby="weekly-heading">
+            <div class="panel-heading">
+              <h2 id="weekly-heading">This Week + Last 7 Days</h2>
+              <p>Your weekly momentum and recent consistency in one compact view.</p>
+            </div>
+            <div class="insight-grid insight-grid-compact">
+              <article class="insight-card">
+                <div class="card-avatar-row">
+                  <div id="weekly-avatar" class="card-avatar"></div>
+                  <p class="card-avatar-label">Your week</p>
+                </div>
+                <div class="weekly-summary-list">
+                  <div class="weekly-row">
+                    <span>Press ups</span>
+                    <strong id="weekly-pressups-total">0</strong>
+                  </div>
+                  <div class="weekly-row">
+                    <span>KM ran</span>
+                    <strong id="weekly-running-total">0</strong>
+                  </div>
+                  <div class="weekly-row">
+                    <span>Active days</span>
+                    <strong id="weekly-active-days">0</strong>
+                  </div>
+                </div>
+              </article>
+
+              <article class="chart-panel chart-panel-compact" aria-labelledby="charts-heading">
+                <div class="panel-heading panel-heading-compact">
+                  <h2 id="charts-heading">Last 7 Days</h2>
+                  <p>Quick read on recent output.</p>
+                </div>
+
+                <div class="charts-grid charts-grid-compact">
+                  <section class="mini-chart mini-chart-compact">
+                    <div class="chart-topline">
+                      <div>
+                        <p class="section-kicker">Press Ups</p>
+                        <h3>Daily reps</h3>
+                      </div>
+                      <p id="pressups-chart-total" class="chart-total">0</p>
+                    </div>
+                    <div id="pressups-chart" class="chart-bars chart-bars-compact"></div>
+                  </section>
+
+                  <section class="mini-chart mini-chart-compact">
+                    <div class="chart-topline">
+                      <div>
+                        <p class="section-kicker">Running</p>
+                        <h3>Daily km</h3>
+                      </div>
+                      <p id="running-chart-total" class="chart-total">0</p>
+                    </div>
+                    <div id="running-chart" class="chart-bars chart-bars-compact"></div>
+                  </section>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel stats-panel" aria-labelledby="stats-heading">
+            <div class="panel-heading panel-heading-inline">
+              <div>
+                <h2 id="stats-heading">Personal Stats</h2>
+                <p>Your month and year totals, goals, and locked targets.</p>
+              </div>
+              <button id="stats-toggle-button" class="secondary-button section-toggle-button" type="button" aria-expanded="false">Show stats</button>
+            </div>
+
+            <div id="stats-content" class="collapsible-content is-collapsed">
+              <div class="stats-grid">
+                <article class="stat-card stat-card-warm">
+                  <p class="stat-label">Press Ups This Month</p>
+                  <p id="pressups-month-total" class="stat-value">0</p>
+                </article>
+
+                <article class="stat-card stat-card-warm">
+                  <p class="stat-label">Press Ups This Year</p>
+                  <p id="pressups-year-total" class="stat-value">0</p>
+                </article>
+
+                <article class="stat-card stat-card-cool">
+                  <p class="stat-label">KM Ran This Month</p>
+                  <p id="km-month-total" class="stat-value">0</p>
+                </article>
+
+                <article class="stat-card stat-card-cool">
+                  <p class="stat-label">KM Ran This Year</p>
+                  <p id="km-year-total" class="stat-value">0</p>
+                </article>
+              </div>
+
+              <div class="goal-progress-grid">
+                <article class="progress-card" aria-labelledby="pressups-progress-heading">
+                  <div class="progress-heading">
+                    <div>
+                      <p class="section-kicker">Press-Up Goal</p>
+                      <h3 id="pressups-progress-heading">Monthly reps target</h3>
+                    </div>
+                    <p id="pressups-progress-percent" class="progress-percent">0%</p>
+                  </div>
+
+                  <div class="progress-track" aria-hidden="true">
+                    <div id="pressups-progress-fill" class="progress-fill"></div>
+                  </div>
+
+                  <p id="pressups-progress-text" class="progress-text">0 of 300 press ups</p>
+
+                  <div class="goal-manager">
+                    <div class="goal-manager-copy">
+                      <p class="section-kicker">Monthly Goal</p>
+                      <p id="pressups-goal-helper-text" class="goal-helper-text">You can update your press-up goal once per calendar month.</p>
+                    </div>
+
+                    <form id="pressups-goal-form" class="goal-form" novalidate>
+                      <label class="field-label" for="pressups-goal-input">Press-up goal</label>
+                      <div class="input-row">
+                        <input
+                          id="pressups-goal-input"
+                          name="pressupsGoal"
+                          type="number"
+                          min="1"
+                          step="1"
+                          inputmode="numeric"
+                          placeholder="300"
+                        >
+                        <button id="pressups-goal-button" type="submit" class="secondary-button">Update Goal</button>
+                      </div>
+                    </form>
+                  </div>
+                </article>
+
+                <article class="progress-card progress-card-cool" aria-labelledby="running-progress-heading">
+                  <div class="progress-heading">
+                    <div>
+                      <p class="section-kicker">Running Goal</p>
+                      <h3 id="running-progress-heading">Monthly distance target</h3>
+                    </div>
+                    <p id="running-progress-percent" class="progress-percent">0%</p>
+                  </div>
+
+                  <div class="progress-track progress-track-cool" aria-hidden="true">
+                    <div id="running-progress-fill" class="progress-fill progress-fill-cool"></div>
+                  </div>
+
+                  <p id="running-progress-text" class="progress-text">0 of 25 km</p>
+
+                  <div class="goal-manager">
+                    <div class="goal-manager-copy">
+                      <p class="section-kicker">Monthly Goal</p>
+                      <p id="running-goal-helper-text" class="goal-helper-text">You can update your running goal once per calendar month.</p>
+                    </div>
+
+                    <form id="running-goal-form" class="goal-form" novalidate>
+                      <label class="field-label" for="running-goal-input">Running goal</label>
+                      <div class="input-row">
+                        <input
+                          id="running-goal-input"
+                          name="runningGoal"
+                          type="number"
+                          min="0.01"
+                          step="0.01"
+                          inputmode="decimal"
+                          placeholder="25"
+                        >
+                        <button id="running-goal-button" type="submit" class="secondary-button">Update Goal</button>
+                      </div>
+                    </form>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel activity-panel" aria-labelledby="recent-activity-heading">
+            <div class="panel-heading panel-heading-inline">
+              <div>
+                <h2 id="recent-activity-heading">Recent Activity</h2>
+                <p>Your latest wins, with the newest first.</p>
+              </div>
+              <button id="activity-expand-button" class="secondary-button section-toggle-button" type="button" aria-expanded="false">See more</button>
+            </div>
+            <div id="activity-list" class="activity-list"></div>
+          </section>
+        </div>
+      </section>
+    </section>
+
+      <div id="activity-modal" class="modal-shell is-hidden" aria-hidden="true">
+      <div id="activity-modal-backdrop" class="modal-backdrop"></div>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="activity-modal-title">
+        <div class="panel-heading panel-heading-inline">
+          <div>
+            <h2 id="activity-modal-title">Log activity</h2>
+            <p id="activity-modal-copy">Add your latest effort in a couple of taps.</p>
+          </div>
+          <button id="activity-modal-close" class="secondary-button modal-close-button" type="button">Close</button>
+        </div>
+
+        <form id="activity-modal-form" class="stack-form" novalidate>
+          <label class="field-label" for="activity-modal-input">Amount</label>
+          <input
+            id="activity-modal-input"
+            name="activityValue"
+            type="number"
+            inputmode="numeric"
+            placeholder="20"
+          >
+
+          <label class="field-label" for="activity-modal-note">Optional note</label>
+          <textarea id="activity-modal-note" name="activityNote" class="settings-textarea" rows="2" placeholder="Optional context"></textarea>
+
+          <button id="activity-modal-submit" type="submit" class="primary-button">Save Activity</button>
+        </form>
+        </section>
+      </div>
+
+      <div id="celebration-popup" class="celebration-popup is-hidden" aria-hidden="true">
+        <div class="celebration-popup-backdrop"></div>
+        <section class="celebration-popup-card">
+          <div class="celebration-image-frame">
+            <img id="celebration-image" src="assets/circle-training.jpeg" alt="Circle training celebration" class="celebration-image">
+          </div>
+          <div class="celebration-copy">
+            <p class="section-kicker">Only Gains</p>
+            <h3 id="celebration-text">Circle work logged.</h3>
+          </div>
+        </section>
+      </div>
+
+      <div id="delete-submission-modal" class="modal-shell is-hidden" aria-hidden="true">
+        <div id="delete-submission-backdrop" class="modal-backdrop"></div>
+        <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="delete-submission-title">
+            <div class="panel-heading panel-heading-inline">
+              <div>
+                <h2 id="delete-submission-title">Remove this submission?</h2>
+                <p id="delete-submission-copy">Edit it or remove it. Keep the board honest.</p>
+              </div>
+            <button id="delete-submission-close" class="secondary-button modal-close-button" type="button">Close</button>
+          </div>
+
+          <div class="delete-submission-details">
+            <p id="delete-submission-details-text" class="goal-helper-text">20 press ups · Today 18:42</p>
+          </div>
+
+            <div class="settings-actions">
+              <button id="cancel-delete-submission-button" type="button" class="secondary-button">Cancel</button>
+              <button id="edit-submission-button" type="button" class="secondary-button">Edit entry</button>
+              <button id="confirm-delete-submission-button" type="button" class="primary-button">Remove submission</button>
+            </div>
+          </section>
+      </div>
+
+      <div id="admin-reset-modal" class="modal-shell is-hidden" aria-hidden="true">
+        <div id="admin-reset-backdrop" class="modal-backdrop"></div>
+        <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="admin-reset-title">
+          <div class="panel-heading panel-heading-inline">
+            <div>
+              <h2 id="admin-reset-title">Reset beta submissions?</h2>
+              <p>Type <strong>RESET</strong> to confirm. This wipes submissions for the active beta leaderboard only.</p>
+            </div>
+            <button id="admin-reset-close" class="secondary-button modal-close-button" type="button">Close</button>
+          </div>
+
+          <form id="admin-reset-form" class="stack-form" novalidate>
+            <label class="field-label" for="admin-reset-confirm-input">Confirmation</label>
+            <input id="admin-reset-confirm-input" name="adminResetConfirm" type="text" autocomplete="off" placeholder="Type RESET">
+            <p class="settings-note">Profiles, auth users, memberships, avatars, and circle setup will stay intact.</p>
+
+            <div class="settings-actions">
+              <button id="cancel-admin-reset-button" type="button" class="secondary-button">Cancel</button>
+              <button id="confirm-admin-reset-button" type="submit" class="primary-button">Reset beta submissions</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <section id="settings-view" class="app-view is-hidden" aria-labelledby="settings-heading">
+      <section class="panel settings-panel">
+        <div class="settings-topbar">
+          <div class="panel-heading">
+            <h2 id="settings-heading">Settings</h2>
+            <p>Update the identity the shared Only Gains leaderboard sees across the app.</p>
+          </div>
+
+          <button id="settings-back-button" class="secondary-button settings-back-button" type="button">Back to Dashboard</button>
+        </div>
+
+        <div class="settings-layout">
+          <article class="settings-preview-card">
+            <p class="section-kicker">Profile Preview</p>
+            <div class="settings-profile-preview">
+              <div id="settings-profile-avatar" class="settings-profile-avatar"></div>
+              <div>
+                <h3 id="settings-profile-name">Your profile</h3>
+                <p class="settings-profile-copy">This profile shows in your leaderboard row and recent activity.</p>
+              </div>
+            </div>
+          </article>
+
+            <div class="settings-sections">
+              <section class="panel settings-form-panel" aria-labelledby="account-heading">
+                <div class="panel-heading">
+                  <h2 id="account-heading">Account</h2>
+                  <p>Your Only Gains account keeps your profile, memberships, and logs available on every device.</p>
+                </div>
+
+                <div class="settings-note-list">
+                  <p id="account-email-text" class="settings-note">Not logged in.</p>
+                  <p id="account-status-text" class="settings-note">Sign in to keep your profile and leaderboard synced across devices.</p>
+                </div>
+
+                <div id="migration-card" class="settings-help-card is-hidden">
+                  <p class="section-kicker">Local Data Found</p>
+                  <h3>Move this device's data into your account</h3>
+                  <p id="migration-copy" class="settings-note">We found a local profile on this device. Migrate it into your signed-in account so you do not lose it.</p>
+                  <div class="settings-actions">
+                    <button id="migrate-local-data-button" type="button" class="secondary-button">Migrate Local Data</button>
+                  </div>
+                </div>
+
+                <div class="settings-actions">
+                  <button id="logout-button" type="button" class="secondary-button">Log Out</button>
+                </div>
+              </section>
+
+              <section class="panel settings-form-panel" aria-labelledby="identity-heading">
+                <div class="panel-heading">
+                  <h2 id="identity-heading">Profile</h2>
+                <p>Save your name, avatar, and accent color here instead of cluttering the dashboard.</p>
+              </div>
+
+              <form id="name-form" class="stack-form" novalidate>
+                <label class="field-label" for="name-input">Name</label>
+                <div class="input-row">
+                  <input
+                    id="name-input"
+                    name="name"
+                    type="text"
+                    maxlength="24"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                  >
+                  <button type="submit" class="secondary-button">Save Name</button>
+                </div>
+
+                <div class="profile-customize">
+                  <div>
+                    <p class="section-kicker">Avatar</p>
+                    <p class="profile-helper-text">Pick the icon the shared leaderboard will see on the board.</p>
+                  </div>
+                  <div id="avatar-picker" class="avatar-picker" role="radiogroup" aria-label="Choose your avatar"></div>
+                </div>
+
+                <div class="profile-customize">
+                  <div>
+                    <p class="section-kicker">Accent</p>
+                    <p class="profile-helper-text">Choose a profile color for your avatar ring.</p>
+                  </div>
+                  <div id="color-picker" class="color-picker" role="radiogroup" aria-label="Choose your avatar accent color"></div>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel settings-form-panel" aria-labelledby="launch-heading">
+              <div class="panel-heading">
+                <h2 id="launch-heading">Beta Setup</h2>
+                <p>Save your profile and the app will place you on the shared Only Gains Beta leaderboard automatically.</p>
+              </div>
+
+              <details class="settings-help-card">
+                <summary>Setup help</summary>
+                <ol class="setup-help-list">
+                  <li>Choose your name</li>
+                  <li>Choose your avatar and accent</li>
+                  <li>Save profile</li>
+                  <li>Start logging press ups and KM</li>
+                </ol>
+              </details>
+
+              <div class="setup-checklist" id="setup-checklist">
+                <div id="check-profile" class="checklist-item">Profile saved</div>
+                <div id="check-live" class="checklist-item">Live leaderboard ready</div>
+                <div id="check-circle" class="checklist-item">Beta board active</div>
+                <div id="check-ready" class="checklist-item">Ready to log</div>
+              </div>
+
+              <form id="backend-form" class="stack-form" novalidate hidden>
+                <div class="settings-two-column">
+                  <div>
+                    <label class="field-label" for="circle-name-input">Create circle</label>
+                    <input id="circle-name-input" name="circleName" type="text" maxlength="32" placeholder="Circle of Gains">
+                  </div>
+
+                    <div>
+                      <label class="field-label" for="invite-code-input">Join with invite code</label>
+                      <input id="invite-code-input" name="inviteCode" type="text" maxlength="16" placeholder="GAIN1234">
+                      <p id="circle-switch-text" class="settings-note">Joining a new circle will make it your active leaderboard.</p>
+                    </div>
+                  </div>
+
+                <div class="settings-actions">
+                  <button id="create-circle-button" type="button" class="secondary-button">Create Circle</button>
+                  <button id="join-circle-button" type="button" class="secondary-button">Join Circle</button>
+                  <button id="sync-circle-button" type="button" class="secondary-button">Sync Circle</button>
+                </div>
+              </form>
+
+              <div class="settings-note-list">
+                <p id="backend-status-badge" class="settings-status-badge">Not connected</p>
+                <p id="backend-status-text" class="settings-note">Live sync is not connected yet.</p>
+                <p id="circle-status-text" class="settings-note">All beta users share the same leaderboard automatically.</p>
+              </div>
+
+              <div id="circle-summary-card" class="circle-summary-card is-hidden">
+                <p class="section-kicker">Shared Beta Leaderboard</p>
+                <h3 id="circle-summary-name">Only Gains Beta</h3>
+                <p class="settings-note">Everyone in beta lands here automatically once their profile is saved.</p>
+                <div class="circle-invite-row" hidden>
+                  <code id="circle-summary-code" class="circle-invite-code">GAIN1234</code>
+                  <button id="copy-invite-code-button" type="button" class="secondary-button">Copy invite code</button>
+                </div>
+              </div>
+
+              <details class="developer-settings">
+                <summary>Developer settings</summary>
+                <div class="developer-settings-body">
+                  <label class="field-label" for="supabase-url-input">Supabase project URL</label>
+                  <input id="supabase-url-input" name="supabaseUrl" type="url" readonly>
+                  <p class="settings-note">Built-in app config. The normal setup flow does not require this.</p>
+
+                  <label class="field-label" for="supabase-key-input">Supabase publishable key</label>
+                  <textarea id="supabase-key-input" name="supabaseKey" class="settings-textarea" rows="3" readonly></textarea>
+
+                  <div class="settings-actions developer-actions">
+                    <button id="test-backend-button" type="button" class="secondary-button">Test Supabase Connection</button>
+                  </div>
+                </div>
+              </details>
+
+              <details class="developer-settings">
+                <summary>Admin tools</summary>
+                <div class="developer-settings-body">
+                  <p class="settings-note">Temporary beta admin tooling. Hidden behind a password so friends never see reset actions.</p>
+
+                  <div id="admin-tools-lock" class="stack-form">
+                    <label class="field-label" for="admin-password-input">Admin password</label>
+                    <input id="admin-password-input" name="adminPassword" type="password" autocomplete="off" placeholder="Enter admin password">
+                    <div class="settings-actions developer-actions">
+                      <button id="unlock-admin-tools-button" type="button" class="secondary-button">Unlock admin tools</button>
+                    </div>
+                  </div>
+
+                  <div id="admin-tools-actions" class="stack-form is-hidden">
+                    <p class="section-kicker">Beta reset</p>
+                    <p id="admin-reset-note" class="settings-note">This only deletes submissions for the active beta leaderboard. Profiles, auth, memberships, avatars, and circle setup stay intact.</p>
+                    <div class="settings-actions developer-actions">
+                      <button id="reset-beta-submissions-button" type="button" class="secondary-button">Reset beta submissions</button>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </section>
+
+            <section class="panel settings-form-panel" aria-labelledby="backfill-heading">
+              <div class="panel-heading">
+                <h2 id="backfill-heading">Backfill Previous Totals</h2>
+                <p>Add earlier month totals as visible manual backfill submissions so late joiners can catch up fairly.</p>
+              </div>
+
+              <form id="backfill-form" class="stack-form" novalidate>
+                <div class="settings-two-column">
+                  <div>
+                    <label class="field-label" for="backfill-month-input">Month</label>
+                    <select id="backfill-month-input" name="backfillMonth"></select>
+                  </div>
+
+                  <div>
+                    <label class="field-label" for="backfill-year-input">Year</label>
+                    <select id="backfill-year-input" name="backfillYear"></select>
+                  </div>
+                </div>
+
+                <div class="settings-two-column">
+                  <div>
+                    <label class="field-label" for="backfill-pressups-input">Press ups total</label>
+                    <input id="backfill-pressups-input" name="backfillPressups" type="number" min="0" step="1" inputmode="numeric" placeholder="1200">
+                  </div>
+
+                  <div>
+                    <label class="field-label" for="backfill-running-input">KM ran total</label>
+                    <input id="backfill-running-input" name="backfillRunning" type="number" min="0" step="0.01" inputmode="decimal" placeholder="42.5">
+                  </div>
+                </div>
+
+                <label class="field-label" for="backfill-note-input">Optional note</label>
+                <textarea id="backfill-note-input" name="backfillNote" class="settings-textarea" rows="2" placeholder="Optional context for the beta board"></textarea>
+
+                <p id="backfill-warning-text" class="settings-note">Backfills save as visible manual entries and count toward leaderboard totals.</p>
+
+                <div class="settings-actions">
+                  <button id="save-backfill-button" type="submit" class="primary-button">Save Backfill</button>
+                </div>
+              </form>
+
+              <div class="panel-heading panel-heading-compact backfill-history-heading">
+                <h3>Existing Backfills</h3>
+                <p>Editing a month here replaces the earlier backfill instead of stacking duplicates.</p>
+              </div>
+              <div id="backfill-list" class="backfill-list"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js?v=beta-2"></script>
+</body>
+</html>
