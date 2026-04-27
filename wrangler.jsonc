@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "onlygains",
+  "compatibility_date": "2026-04-27",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "New project 2"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}
